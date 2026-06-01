@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Health Transformation Blueprint v2 · IF + Gut Protocol</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap');
+:root {
+  --ink:#1c1a18;--paper:#f4efe4;--warm:#e8dfc8;--sage:#4d7a5a;--terra:#b85c38;
+  --saffron:#c8841a;--indigo:#4a5a8a;--muted:#7a7468;--surface:#ede8dc;
+  --border:rgba(77,122,90,0.2);--red:#c0392b;--amber:#d4840a;
+  --purple:#6b5b95;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.75;}
+
+/* COVER */
+.cover{background:var(--ink);color:var(--paper);padding:64px 56px 52px;position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 55% 55% at 85% 15%,rgba(77,122,90,0.2) 0%,transparent 65%),
+             radial-gradient(ellipse 40% 50% at 5% 90%,rgba(200,132,26,0.14) 0%,transparent 60%),
+             radial-gradient(ellipse 30% 40% at 50% 50%,rgba(74,90,138,0.08) 0%,transparent 70%);
+  pointer-events:none;}
+.cover-tag{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--saffron);font-weight:600;margin-bottom:18px;}
+.cover h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;line-height:1.1;max-width:620px;margin-bottom:12px;}
+.cover h1 em{font-style:italic;color:var(--saffron);}
+.cover-sub{font-size:0.88rem;color:rgba(244,239,228,0.6);max-width:560px;margin-bottom:36px;}
+.version-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(77,122,90,0.15);border:1px solid rgba(77,122,90,0.3);padding:5px 14px;border-radius:20px;font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--sage);font-weight:600;margin-bottom:32px;}
+
+.stats{display:flex;gap:0;border-top:1px solid rgba(244,239,228,0.12);padding-top:28px;flex-wrap:wrap;}
+.stat{padding:0 28px 0 0;margin-right:28px;border-right:1px solid rgba(244,239,228,0.1);}
+.stat:last-child{border-right:none;}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:500;color:var(--paper);line-height:1;display:block;}
+.stat-arr{font-size:0.75rem;color:var(--sage);margin-left:5px;}
+.stat-lbl{font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:rgba(244,239,228,0.4);font-weight:500;}
+.stat-new{font-size:0.65rem;color:var(--saffron);font-weight:600;background:rgba(200,132,26,0.15);padding:1px 6px;border-radius:2px;margin-left:6px;}
+
+/* NAV */
+nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 56px;display:flex;gap:0;overflow-x:auto;position:sticky;top:0;z-index:100;}
+.nt{padding:15px 18px;font-size:0.7rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;}
+.nt:hover{color:var(--ink);}
+.nt.active{color:var(--sage);border-bottom-color:var(--sage);}
+
+/* LAYOUT */
+.page{display:none;padding:48px 56px;max-width:1100px;}
+.page.active{display:block;}
+.sh{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;color:var(--ink);margin-bottom:6px;line-height:1.2;}
+.sl{font-size:0.88rem;color:var(--muted);margin-bottom:32px;max-width:660px;}
+.div{height:1px;background:var(--border);margin:36px 0;}
+
+/* CALLOUTS */
+.co{background:rgba(77,122,90,0.07);border-left:3px solid var(--sage);padding:14px 18px;border-radius:0 6px 6px 0;font-size:0.86rem;margin:20px 0;}
+.co strong{color:var(--sage);}
+.co.warn{background:rgba(184,92,56,0.07);border-left-color:var(--terra);}
+.co.warn strong{color:var(--terra);}
+.co.fast{background:rgba(74,90,138,0.07);border-left-color:var(--indigo);}
+.co.fast strong{color:var(--indigo);}
+.co.gut{background:rgba(107,91,149,0.07);border-left-color:var(--purple);}
+.co.gut strong{color:var(--purple);}
+
+/* GRID & CARDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:20px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;}
+.s2{grid-column:1/-1;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:22px;}
+.ch{font-size:0.67rem;letter-spacing:2px;text-transform:uppercase;color:var(--sage);font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.ch::after{content:'';flex:1;height:1px;background:var(--border);}
+.ch.indigo{color:var(--indigo);}
+.ch.purple{color:var(--purple);}
+.ch.terra{color:var(--terra);}
+.ch.amber{color:var(--amber);}
+
+/* TABLES */
+table{width:100%;border-collapse:collapse;font-size:0.83rem;}
+th{text-align:left;font-size:0.65rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:600;padding:9px 12px;border-bottom:1px solid var(--border);}
+td{padding:10px 12px;border-bottom:1px solid rgba(77,122,90,0.07);vertical-align:top;color:var(--ink);}
+tr:last-child td{border-bottom:none;}
+td:first-child{font-weight:500;color:var(--sage);}
+tr:hover td{background:rgba(77,122,90,0.03);}
+
+/* TIMELINE */
+.tl{padding-left:26px;position:relative;}
+.tl::before{content:'';position:absolute;left:5px;top:8px;bottom:0;width:1px;background:linear-gradient(to bottom,var(--sage),rgba(77,122,90,0.1));}
+.tli{position:relative;margin-bottom:22px;}
+.tli::before{content:'';position:absolute;left:-22px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--sage);border:2px solid var(--paper);box-shadow:0 0 0 1.5px var(--sage);}
+.tli.fast-item::before{background:var(--indigo);box-shadow:0 0 0 1.5px var(--indigo);}
+.tli.eat-item::before{background:var(--saffron);box-shadow:0 0 0 1.5px var(--saffron);}
+.tt{font-size:0.69rem;letter-spacing:2px;text-transform:uppercase;color:var(--saffron);font-weight:600;margin-bottom:2px;}
+.tt.fast-t{color:var(--indigo);}
+.tn{font-family:'Cormorant Garamond',serif;font-size:1.02rem;font-weight:600;color:var(--ink);margin-bottom:3px;}
+.td{font-size:0.82rem;color:var(--muted);}
+.badge{display:inline-block;font-size:0.59rem;letter-spacing:1px;text-transform:uppercase;font-weight:600;padding:2px 6px;border-radius:3px;margin-right:4px;}
+.by{background:rgba(77,122,90,0.12);color:var(--sage);}
+.bf{background:rgba(200,132,26,0.12);color:var(--saffron);}
+.bm{background:rgba(184,92,56,0.1);color:var(--terra);}
+.bs{background:rgba(122,116,104,0.12);color:var(--muted);}
+.bfa{background:rgba(74,90,138,0.1);color:var(--indigo);}
+.bgu{background:rgba(107,91,149,0.1);color:var(--purple);}
+.bfam{background:rgba(28,26,24,0.08);color:var(--ink);}
+
+/* IF FASTING STRIP */
+.if-strip{display:flex;gap:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:24px;}
+.if-block{padding:16px 20px;text-align:center;flex:1;}
+.if-block.fasting{background:rgba(74,90,138,0.08);}
+.if-block.eating{background:rgba(77,122,90,0.08);}
+.if-label{font-size:0.67rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:4px;}
+.if-label.f{color:var(--indigo);}
+.if-label.e{color:var(--sage);}
+.if-time{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;}
+.if-desc{font-size:0.77rem;color:var(--muted);}
+
+/* PLANT POINTS */
+.pp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px;}
+.pp-item{background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:10px;text-align:center;cursor:pointer;transition:all .15s;}
+.pp-item:hover{border-color:var(--purple);}
+.pp-item.done{background:rgba(107,91,149,0.1);border-color:var(--purple);}
+.pp-icon{font-size:1.4rem;display:block;margin-bottom:4px;}
+.pp-name{font-size:0.68rem;color:var(--muted);}
+.pp-item.done .pp-name{color:var(--purple);font-weight:600;}
+
+/* RAINBOW */
+.rainbow-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px;}
+.rw-item{padding:14px 10px;border-radius:8px;text-align:center;}
+.rw-item h4{font-size:0.75rem;font-weight:600;margin-bottom:4px;}
+.rw-item p{font-size:0.68rem;opacity:.8;}
+
+/* MILESTONES */
+.ms-flow{display:flex;flex-direction:column;gap:0;}
+.ms-item{display:grid;grid-template-columns:140px 1fr;gap:0;border-bottom:1px solid var(--border);}
+.ms-item:last-child{border-bottom:none;}
+.ms-phase{padding:20px 20px 20px 0;border-right:1px solid var(--border);}
+.ms-phase-label{font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:4px;}
+.ms-phase-name{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--ink);}
+.ms-phase-num{font-family:'Cormorant Garamond',serif;font-size:2rem;color:rgba(77,122,90,0.15);line-height:1;}
+.ms-content{padding:20px 0 20px 24px;}
+.ms-content h3{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--ink);margin-bottom:8px;}
+.ms-targets{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+.ms-tag{font-size:0.72rem;font-weight:500;padding:3px 10px;border-radius:4px;background:rgba(77,122,90,0.09);color:var(--sage);}
+.ms-tag.w{background:rgba(200,132,26,0.1);color:var(--saffron);}
+.ms-tag.body{background:rgba(184,92,56,0.09);color:var(--terra);}
+.ms-focus{font-size:0.82rem;color:var(--muted);}
+.ms-item.current{background:rgba(200,132,26,0.03);}
+.ms-item.current .ms-phase{border-right-color:var(--saffron);}
+
+/* HABIT SCORECARD */
+.hsc{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.hsi{background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px;cursor:pointer;transition:all .15s;}
+.hsi:hover{border-color:var(--sage);}
+.hsi.checked{border-color:var(--sage);background:rgba(77,122,90,0.05);}
+.hsi.core{border-left:3px solid var(--saffron);}
+.hck{width:20px;height:20px;border:2px solid var(--border);border-radius:4px;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .15s;font-size:11px;color:transparent;}
+.hsi.checked .hck{background:var(--sage);border-color:var(--sage);color:white;}
+.hsb h4{font-size:0.85rem;font-weight:500;color:var(--ink);margin-bottom:1px;}
+.hsb p{font-size:0.73rem;color:var(--muted);}
+.core-label{font-size:0.6rem;letter-spacing:1px;text-transform:uppercase;font-weight:600;color:var(--saffron);margin-bottom:4px;}
+
+/* SCORE DISPLAY */
+.score-box{margin-top:24px;padding:20px 24px;background:var(--surface);border:1px solid var(--border);border-radius:10px;}
+.score-label{font-size:0.67rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:8px;}
+.score-val{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:600;color:var(--ink);line-height:1;}
+.score-msg{font-size:0.84rem;color:var(--muted);margin-top:6px;}
+.score-bar-wrap{height:6px;background:var(--border);border-radius:3px;margin-top:12px;}
+.score-bar{height:100%;width:0%;background:var(--sage);border-radius:3px;transition:width .4s;}
+.four-of-six{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;}
+.fos-pip{width:32px;height:32px;border-radius:6px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:600;color:var(--muted);}
+.fos-pip.lit{background:var(--sage);border-color:var(--sage);color:white;}
+
+/* PLANT POINTS COUNTER */
+.pp-counter{display:flex;align-items:center;gap:16px;padding:16px 20px;background:rgba(107,91,149,0.06);border:1px solid rgba(107,91,149,0.2);border-radius:8px;margin-bottom:16px;}
+.pp-num{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:600;color:var(--purple);line-height:1;}
+.pp-info h4{font-size:0.88rem;font-weight:500;color:var(--ink);}
+.pp-info p{font-size:0.78rem;color:var(--muted);}
+
+/* WARNINGS */
+.wi{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);align-items:flex-start;}
+.wi:last-child{border-bottom:none;}
+.wd{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:6px;}
+.wd.red{background:var(--red);}
+.wd.amber{background:var(--amber);}
+.wb h4{font-size:0.87rem;font-weight:500;margin-bottom:3px;}
+.wb p{font-size:0.79rem;color:var(--muted);}
+.slip-box{background:rgba(107,91,149,0.06);border:1px solid rgba(107,91,149,0.2);border-radius:8px;padding:16px 20px;margin-top:20px;}
+.slip-box h3{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--purple);margin-bottom:10px;}
+.slip-steps{display:flex;flex-direction:column;gap:8px;}
+.slip-step{display:flex;gap:10px;font-size:0.84rem;}
+.slip-num{width:22px;height:22px;border-radius:50%;background:var(--purple);color:white;font-size:0.72rem;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+/* BODY COMP CARD */
+.bc-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
+.bc-row:last-child{border-bottom:none;}
+.bc-label{font-size:0.72rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:600;width:160px;flex-shrink:0;}
+.bc-bar-wrap{flex:1;height:6px;background:var(--border);border-radius:3px;}
+.bc-bar{height:100%;border-radius:3px;background:var(--sage);}
+.bc-vals{font-size:0.82rem;font-weight:500;color:var(--ink);min-width:120px;text-align:right;}
+.bc-vals span{color:var(--sage);font-size:0.75rem;}
+
+/* REVIEW GRID */
+.rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.rv-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px;}
+.rv-metric{font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:8px;}
+.rv-value{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--ink);font-weight:500;line-height:1;margin-bottom:4px;}
+.rv-target{font-size:0.74rem;color:var(--muted);}
+.rv-bar{height:4px;background:var(--border);border-radius:2px;margin-top:10px;}
+.rv-bar-fill{height:100%;border-radius:2px;background:var(--sage);}
+
+/* MEAL PLAN */
+.mr{display:grid;grid-template-columns:110px 1fr 80px;gap:10px;padding:10px 0;border-bottom:1px dotted var(--border);font-size:0.83rem;align-items:start;}
+.mr:last-child{border-bottom:none;}
+.mt{color:var(--saffron);font-weight:500;font-size:0.75rem;text-transform:uppercase;letter-spacing:.5px;}
+.mk{color:var(--muted);font-size:0.75rem;text-align:right;}
+.mday{margin-bottom:26px;}
+.mday-title{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--ink);border-bottom:1px solid var(--border);padding-bottom:7px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;}
+.mday-window{font-size:0.7rem;color:var(--indigo);font-weight:500;font-style:italic;}
+.pp-tally{display:inline-flex;gap:3px;margin-top:4px;}
+.pp-dot{width:7px;height:7px;border-radius:50%;background:var(--purple);}
+.pp-dot.empty{background:var(--border);}
+
+/* NL SHOPPING */
+.shop-item{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);font-size:0.83rem;align-items:flex-start;}
+.shop-item:last-child{border-bottom:none;}
+.shop-dutch{font-weight:600;color:var(--indigo);min-width:180px;}
+.shop-en{color:var(--muted);}
+
+@media(max-width:720px){
+  .cover,.page{padding:28px 20px;}
+  nav{padding:0 20px;}
+  h1{font-size:1.9rem;}
+  .g2,.g3,.g4,.hsc,.rv-grid{grid-template-columns:1fr;}
+  .s2{grid-column:1;}
+  .mr{grid-template-columns:90px 1fr;}
+  .mk{display:none;}
+  .stats{flex-direction:column;gap:18px;}
+  .stat{border-right:none;margin:0;padding:0;}
+  .pp-grid{grid-template-columns:repeat(4,1fr);}
+  .rainbow-row{grid-template-columns:1fr 1fr;}
+  .if-strip{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-tag">Personal Health Transformation · Gut Health & IF Protocol</div>
+  <div class="version-badge">▲ Version 2 · Incorporating Dr. Pal's Gut Health Blueprint</div>
+  <h1>Your <em>Integrated</em><br>Health Blueprint</h1>
+  <p class="cover-sub">Now incorporating Intermittent Fasting 16:8 (11 AM–7:30 PM), Plant Points gut protocol, body composition targets, and Netherlands-specific meal planning. Sadhana-first. Family-centred. Built for decades.</p>
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-val">73.4 <span style="font-size:1rem;opacity:.5;">kg</span></span>
+      <span class="stat-lbl">Current Weight</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val">67–69 <span class="stat-arr">target</span></span>
+      <span class="stat-lbl">Weight Goal (kg)</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val">100 <span class="stat-arr">→ 88</span></span>
+      <span class="stat-lbl">Waist (cm)</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val">24.3% <span class="stat-arr">→ 18–20</span></span>
+      <span class="stat-lbl">Body Fat % <span class="stat-new">NEW</span></span>
+    </div>
+    <div class="stat">
+      <span class="stat-val">55.6 <span style="font-size:1rem;opacity:.5;">kg</span></span>
+      <span class="stat-lbl">Lean Mass · Protect <span class="stat-new">NEW</span></span>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <div class="nt active" onclick="go(0)">Daily Schedule</div>
+  <div class="nt" onclick="go(1)">IF & Gut Health</div>
+  <div class="nt" onclick="go(2)">Exercise Plan</div>
+  <div class="nt" onclick="go(3)">Meal Plan</div>
+  <div class="nt" onclick="go(4)">12-Month Roadmap</div>
+  <div class="nt" onclick="go(5)">Body Metrics</div>
+  <div class="nt" onclick="go(6)">Habit Scorecard</div>
+  <div class="nt" onclick="go(7)">Warnings & Review</div>
+</nav>
+
+
+<!-- PAGE 0: DAILY SCHEDULE -->
+<div class="page active" id="p0">
+  <h2 class="sh">Daily Schedule · IF Edition</h2>
+  <p class="sl">The entire day is now architected around three pillars: Sadhana before dawn, an extended fasted morning, and a structured eating window 11:00 AM–7:30 PM. These three systems reinforce each other perfectly.</p>
+
+  <div class="if-strip">
+    <div class="if-block fasting">
+      <div class="if-label f">Fasting Window · 15.5 Hours</div>
+      <div class="if-time" style="color:var(--indigo);">7:30 PM → 11:00 AM</div>
+      <div class="if-desc">Water · Black coffee · Plain green/black tea only. No milk, no oat milk, no sweeteners.</div>
+    </div>
+    <div class="if-block eating">
+      <div class="if-label e">Eating Window · 8.5 Hours</div>
+      <div class="if-time" style="color:var(--sage);">11:00 AM → 7:30 PM</div>
+      <div class="if-desc">3 meals + 1 optional snack. Kitchen closes hard at 7:30 PM.</div>
+    </div>
+  </div>
+
+  <div class="co fast"><strong>Why IF aligns perfectly with your Sadhana:</strong> Shambhavi and Angamardana already require a strict empty stomach. You are fasting from 04:00 to 05:50 for practice. Extending that fast to 11:00 AM adds only 5 additional hours — and during those hours you are at work with black coffee available. The discipline is already there. IF simply formalises what your practice requires.</div>
+
+  <div class="g2">
+    <div>
+      <div class="tl">
+        <div class="tli fast-item">
+          <div class="tt fast-t">04:00 · Fasting Hour 8.5</div>
+          <div class="tn">Wake · No Water Before Sadhana</div>
+          <div class="td"><span class="badge bfa">Fast Active</span> Brush teeth only. Cool water on face. You are already in hour 8.5 of the fast from last night's 7:30 PM kitchen close. The body is actively in fat-burning mode overnight.</div>
+        </div>
+        <div class="tli fast-item">
+          <div class="tt fast-t">04:10 – 04:55</div>
+          <div class="tn">Shambhavi Mahamudra</div>
+          <div class="td"><span class="badge by">Kriya</span> Fasted practice — scientifically optimal. Fasted pranayama and kriya enhances norepinephrine release, which amplifies fat oxidation and mental clarity. Apple Watch: Theatre Mode.</div>
+        </div>
+        <div class="tli fast-item">
+          <div class="tt fast-t">04:55 – 05:50</div>
+          <div class="tn">Angamardana</div>
+          <div class="td"><span class="badge by">Angamardana</span> Fasted strength practice. Exercising fasted increases AMPK signalling, improving long-term metabolic flexibility. Full session 3–4×/week; 30-min abbreviated session otherwise. Log as "Yoga" on Apple Watch.</div>
+        </div>
+        <div class="tli fast-item">
+          <div class="tt fast-t">05:50 – 06:00</div>
+          <div class="tn">Smart Scale Weigh-in</div>
+          <div class="td"><span class="badge bm">Tracking</span> Post-practice, post-void — the only valid measurement window. Hold handles 30 sec for segmental data. Body fat % and lean mass tracked here.</div>
+        </div>
+        <div class="tli fast-item">
+          <div class="tt fast-t">06:00 – 07:15</div>
+          <div class="tn">Family Time · Children's Morning</div>
+          <div class="td"><span class="badge bfam">Family</span> Full presence for your daughters. You prepare their breakfast but do not eat — this is entirely normal in IF and gets easy within 2 weeks. Drink water. Gut is resting and healing during this window.</div>
+        </div>
+        <div class="tli fast-item">
+          <div class="tt fast-t">07:15 – 07:30</div>
+          <div class="tn">First Black Coffee</div>
+          <div class="td"><span class="badge bfa">Fast Active</span> Plain black coffee (no milk, no sugar) is fasting-safe and sharpens focus for morning work. Green tea is equally valid. This is your appetite management and cognitive performance tool for the remaining 3.5 hours of fast.</div>
+        </div>
+        <div class="tli fast-item">
+          <div class="tt fast-t">07:30 – 11:00</div>
+          <div class="tn">Morning Work Block · Exercise Snacks</div>
+          <div class="td"><span class="badge bm">Movement</span><span class="badge bfa">Fasting</span> Deep focus work. Exercise snacks at 08:30, 09:30, 10:30 — 2–3 min each. Chair squats, calf raises, wall sit. Fasted snack exercise is particularly effective at depleting liver glycogen, priming post-11 AM fat burning.</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="tl">
+        <div class="tli eat-item">
+          <div class="tt">11:00 · Break Fast · Meal 1</div>
+          <div class="tn">First Meal of the Day</div>
+          <div class="td"><span class="badge bf">Meal 1</span> Break the fast with a nutrient-dense, protein-rich meal. No sugary foods, no white bread. See Meal Plan tab. This meal after 15.5 hours of fasting goes directly into muscle repair and liver glycogen refill — not fat storage.</div>
+        </div>
+        <div class="tli eat-item">
+          <div class="tt">11:20 – 11:35</div>
+          <div class="tn">Post-Meal 1 Walk · 15 min</div>
+          <div class="td"><span class="badge bm">Movement</span> First post-meal walk. After a long fast, this walk is critical — the post-prandial glucose spike from breaking a fast can be sharp. Walking immediately blunts it. Log on Apple Watch.</div>
+        </div>
+        <div class="tli eat-item">
+          <div class="tt">11:35 – 14:00</div>
+          <div class="tn">Work Block · Exercise Snacks</div>
+          <div class="td"><span class="badge bm">Movement</span> Exercise snacks at 12:30, 13:00. Water intake: 300 ml/hour.</div>
+        </div>
+        <div class="tli eat-item">
+          <div class="tt">14:00 · Meal 2</div>
+          <div class="tn">Main Lunch</div>
+          <div class="td"><span class="badge bf">Meal 2</span> Largest meal of the day. Full plate architecture. 4–5 plant points in this meal alone. Eat slowly, seated, screen-free. 20 minutes minimum. Include a Rainbow component — coloured vegetables and fermented foods.</div>
+        </div>
+        <div class="tli eat-item">
+          <div class="tt">14:15 – 14:35</div>
+          <div class="tn">Post-Lunch Walk · 15–20 min</div>
+          <div class="td"><span class="badge bm">Movement</span> Most impactful insulin management walk of the day. Lunch is your largest carb load. Outside if possible — NL daylight even in winter supports circadian health and vitamin D.</div>
+        </div>
+        <div class="tli eat-item">
+          <div class="tt">17:00 · Nutrition Anchor</div>
+          <div class="tn">Optional Afternoon Snack</div>
+          <div class="td"><span class="badge bf">Snack</span> Only if genuinely hungry. 1 unpeeled apple or pear + 15g unsalted almonds/walnuts (AH Ongezouten Noten). Adds 1 plant point. Keeps you from arriving ravenous at dinner.</div>
+        </div>
+        <div class="tli eat-item">
+          <div class="tt">19:00 · Meal 3</div>
+          <div class="tn">Early Family Dinner</div>
+          <div class="td"><span class="badge bf">Meal 3</span> Light-to-moderate. Finish before 7:30 PM — this is non-negotiable. 2 Volkoren rotis + protein subji or paneer OR salmon/chicken salad bowl. Kitchen closes at 7:30 PM.</div>
+        </div>
+        <div class="tli">
+          <div class="tt">19:30 – 20:00</div>
+          <div class="tn">Post-Dinner Family Walk</div>
+          <div class="td"><span class="badge bm">Movement</span> 15–20 min easy walk with family. Cortisol wind-down, glucose management, father-daughter time. All three goals in one habit.</div>
+        </div>
+        <div class="tli">
+          <div class="tt">21:00</div>
+          <div class="tn">Wind-Down · Fast Begins Again</div>
+          <div class="td"><span class="badge bs">Sleep Prep</span><span class="badge bfa">Fast Begins</span> Night Shift on. Dim lights. The fast clock restarts here. By sleep time, you are already 1.5–2 hours into the next fast.</div>
+        </div>
+        <div class="tli">
+          <div class="tt">22:30 Target</div>
+          <div class="tn">Sleep · 7–7.5 Hours</div>
+          <div class="td"><span class="badge bs">Sleep</span> Non-negotiable. Gut microbiome repair, visceral fat metabolism, and growth hormone release all peak in deep sleep. Apple Watch sleep tracking on. Wake alarm: 04:00.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="co warn"><strong>IF adjustment period:</strong> Hunger until 11 AM may be noticeable for the first 7–10 days. This is ghrelin recalibration, not starvation. By day 14, ghrelin pulses adapt to the new schedule and morning hunger largely disappears. Black coffee, water, and your Sadhana practice are the bridge.</div>
+</div>
+
+<!-- PAGE 1: IF & GUT HEALTH -->
+<div class="page" id="p1">
+  <h2 class="sh">Intermittent Fasting & Gut Health Protocol</h2>
+  <p class="sl">The two new pillars of your plan — the 16:8 IF protocol and Dr. Pal's gut microbiome strategy — work synergistically. A longer fasting window gives the gut lining time to repair; a diverse plant-rich diet feeds the bacteria that reduce visceral fat.</p>
+
+  <div class="g2">
+    <div class="card">
+      <div class="ch indigo">IF 16:8 · How It Works</div>
+      <table>
+        <tr><th>Mechanism</th><th>What Happens</th></tr>
+        <tr><td>Insulin falls to baseline</td><td>After ~10–12 fasting hours, insulin drops to its lowest daily level — the switch that allows adipocytes (fat cells) to release stored fat</td></tr>
+        <tr><td>Autophagy activates</td><td>Cellular cleanup process begins after ~14 hours. Damaged mitochondria recycled, inflammation reduced</td></tr>
+        <tr><td>Growth hormone rises</td><td>GH peaks during the fasted sleep window, protecting lean muscle mass (your 55.6 kg LBM) while fat is metabolised</td></tr>
+        <tr><td>Gut rest window</td><td>Digestive enzymes and gut lining get 15.5 hours of repair time — critical for reducing intestinal permeability and inflammation</td></tr>
+        <tr><td>Liver glycogen depletes</td><td>After ~12–14 hours, liver glycogen empties. Body shifts to fat oxidation as primary fuel — visceral fat is first to go</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="ch indigo">What Breaks vs. Preserves the Fast</div>
+      <table>
+        <tr><th>Item</th><th>Effect</th><th>Verdict</th></tr>
+        <tr><td>Water</td><td>Zero insulin response</td><td style="color:var(--sage)">✓ Safe</td></tr>
+        <tr><td>Black coffee (no milk/sugar)</td><td>Suppresses appetite, boosts fat oxidation</td><td style="color:var(--sage)">✓ Safe</td></tr>
+        <tr><td>Plain green/black tea</td><td>Zero calories, EGCG improves insulin sensitivity</td><td style="color:var(--sage)">✓ Safe</td></tr>
+        <tr><td>Coffee with milk / chai</td><td>Proteins + lactose trigger insulin response</td><td style="color:var(--red)">✗ Breaks fast</td></tr>
+        <tr><td>Any fruit/juice/snack</td><td>Glucose + insulin spike</td><td style="color:var(--red)">✗ Breaks fast</td></tr>
+        <tr><td>Bulletproof/fat coffee</td><td>Blunts autophagy, though low insulin response</td><td style="color:var(--amber)">~ Debated</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;margin-bottom:8px;color:var(--ink);">The Plant Points System</h3>
+  <p style="font-size:0.88rem;color:var(--muted);margin-bottom:20px;">Dr. Pal's core gut health strategy: target 4–5 distinct plant foods daily, 25–30 per week. Each different vegetable, fruit, grain, nut, seed, herb, or spice counts as one point. Diversity drives microbiome resilience — and a diverse gut microbiome directly reduces visceral fat via short-chain fatty acid production.</p>
+
+  <div class="pp-counter">
+    <div class="pp-num" id="ppnum">0</div>
+    <div class="pp-info">
+      <h4>Today's Plant Points</h4>
+      <p>Target: 4–5 per day · 25–30 per week · Click items below to track</p>
+    </div>
+    <div style="margin-left:auto;font-size:0.78rem;color:var(--muted);">Weekly: <span id="weeklypp" style="color:var(--purple);font-weight:600;">0/30</span></div>
+  </div>
+
+  <div class="pp-grid" id="ppgrid">
+    <div class="pp-item" onclick="togglePP(this)"><span class="pp-icon">🥦</span><div class="pp-name">Broccoli</div></div>
+    <div class="pp-item" onclick="togglePP(this)"><span class="pp-icon">🍎</span><div class="pp-name">Apple (unpeeled)</div></div>
+    <div class="pp-item" onclick="togglePP(this)"><span class="pp-icon">🧅</span><div class="pp-name">Onion / Garlic</div></div>
+    <div class="pp-item" onclick="togglePP(this)"><span class="pp-icon">🌾</span><div class="pp-name">Oats</div></div>
+    <div class="pp-item" onclick="togglePP(this)"><span class="pp-icon">🫘</span><div class="pp-name">Lentils / Dal</div></div>
+    <div class="pp-item" onclick="togglePP(this)"><span class="pp-icon">🌿</span><div class="pp-name">Spinach / Greens</div></div>
+    <div class="pp-item" onclick="togglePP(this)"><span class="pp-icon">🍅</span><div class="pp-name">Tomato</div></div>
+    <div class="pp-item" onclick="togglePP(this)"><span class="pp-icon">🥕</span><div class="pp-name">Carrot</div></div>
+    <div class="pp-item" onclick="togglePP(this)"><span class="pp-icon">🫐</span><div class="pp-name">Berries / Blueberries</div></div>
+    <div class="pp-item" onclick="togglePP(this)"><span class="pp-icon">🌰</span><div class="pp-name">Walnuts / Almonds</div></div>
+    <div class="pp-item" onclick="togglePP(this)"><span class="pp-icon">🫙</span><div class="pp-name">Chickpeas / Rajma</div></div>
+    <div class="pp-item" onclick="togglePP(this)"><span class="pp-icon">🌱</span><div class="pp-name">Flaxseed (lijnzaad)</div></div>
+    <div class="pp-item" onclick="togglePP(this)"><span class="pp-icon">🌶️</span><div class="pp-name">Green chilli / Pepper</div></div>
+    <div class="pp-item" onclick="togglePP(this)"><span class="pp-icon">🥬</span><div class="pp-name">Cabbage / Kohlrabi</div></div>
+    <div class="pp-item" onclick="togglePP(this)"><span class="pp-icon">🍋</span><div class="pp-name">Lemon / Lime</div></div>
+  </div>
+
+  <div class="div"></div>
+
+  <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;margin-bottom:8px;color:var(--ink);">The Rainbow Diet</h3>
+  <p style="font-size:0.88rem;color:var(--muted);margin-bottom:16px;">Each colour in plant foods corresponds to a distinct class of phytochemicals that feed different strains of gut bacteria. Aim to include all five colours across the day.</p>
+
+  <div class="rainbow-row">
+    <div class="rw-item" style="background:rgba(200,50,50,0.08);">
+      <h4 style="color:#c03030;">🔴 Red</h4>
+      <p style="color:#903030;font-size:0.72rem;">Tomato, red pepper, watermelon, beets<br><em>Lycopene · anti-inflammatory</em></p>
+    </div>
+    <div class="rw-item" style="background:rgba(255,165,0,0.08);">
+      <h4 style="color:#b86000;">🟠 Orange / Yellow</h4>
+      <p style="color:#7a4000;font-size:0.72rem;">Carrot, sweet potato, turmeric, mango<br><em>Beta-carotene · immune support</em></p>
+    </div>
+    <div class="rw-item" style="background:rgba(50,160,80,0.08);">
+      <h4 style="color:#2a7a40;">🟢 Green</h4>
+      <p style="color:#1a5030;font-size:0.72rem;">Spinach, broccoli, coriander, curry leaves<br><em>Chlorophyll · liver detox</em></p>
+    </div>
+    <div class="rw-item" style="background:rgba(70,50,180,0.08);">
+      <h4 style="color:#3030a0;">🟣 Purple / Blue</h4>
+      <p style="color:#2a206a;font-size:0.72rem;">Blueberries, purple cabbage, baingan (brinjal)<br><em>Anthocyanins · visceral fat reduction</em></p>
+    </div>
+    <div class="rw-item" style="background:rgba(245,245,200,0.4);border:1px solid rgba(180,160,60,0.15);">
+      <h4 style="color:#707020;">⚪ White / Beige</h4>
+      <p style="color:#505020;font-size:0.72rem;">Garlic, onion, cauliflower, oats, seeds<br><em>Allicin · prebiotics · resistant starch</em></p>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="ch purple">Fermented Foods · Daily Minimum</div>
+      <table>
+        <tr><th>Food</th><th>NL Option</th><th>Serving</th><th>Benefit</th></tr>
+        <tr><td>Dahi / Curd</td><td>Volle Yoghurt / Kwark</td><td>100–150g/day</td><td>Live Lactobacillus — primary gut flora support</td></tr>
+        <tr><td>Buttermilk (Mor)</td><td>Karnemelk (AH)</td><td>200 ml/day</td><td>Post-meal digestive enzyme support</td></tr>
+        <tr><td>Magere Kwark</td><td>Magere Kwark (AH)</td><td>200g as meal</td><td>26g protein + probiotic cultures</td></tr>
+        <tr><td>Traditional pickle</td><td>Homemade only</td><td>1 tsp/day</td><td>Raw fermented bacteria — only if oil/vinegar-free</td></tr>
+        <tr><td>Idli / Dosa batter</td><td>Homemade fermented</td><td>2–3 pieces</td><td>Fermentation pre-digests grains, improves bioavailability</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="ch purple">Ultra-Processed Food (UPF) · Restriction</div>
+      <p style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;">UPFs starve beneficial bacteria within 24–48 hours of consumption. Replace packaged defaults with these Indian-kitchen alternatives:</p>
+      <table>
+        <tr><th>Swap Out</th><th>Swap In</th></tr>
+        <tr><td>Biscuits / Marie biscuits</td><td>Roasted chana (garbanzos), 1 small fruit</td></tr>
+        <tr><td>Packaged juice</td><td>Whole fruit — peel intact for fibre and pectin</td></tr>
+        <tr><td>Instant noodles</td><td>Oats upma or millet khichdi (10 min prep)</td></tr>
+        <tr><td>White bread</td><td>Volkoren brood (AH) or 1 bajra roti</td></tr>
+        <tr><td>Sweetened chai</td><td>Plain tea, or chai with no sugar + minimal milk</td></tr>
+        <tr><td>Yogurt with fruit (AH sweetened)</td><td>Magere Kwark + fresh blueberries + flaxseed</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="co gut"><strong>The gut-visceral fat link:</strong> When gut bacteria ferment MACs (from onions, garlic, oats, lentils, apples), they produce butyrate and propionate — short-chain fatty acids that signal the liver to stop manufacturing new fat and improve insulin receptor sensitivity. This is why two people on the same calorie deficit can have very different visceral fat loss rates: gut microbiome diversity is the hidden variable.</div>
+</div>
+
+
+<!-- PAGE 2: EXERCISE PLAN -->
+<div class="page" id="p2">
+  <h2 class="sh">Weekly Exercise Plan</h2>
+  <p class="sl">Angamardana 3–4× per week is your strength training. Walking is your metabolic management tool. Exercise snacks prevent sedentary damage. Badminton is your bonus cardiovascular wildcard.</p>
+
+  <div class="co"><strong>A critical note on fasted Angamardana:</strong> Exercising in a fasted state (as you do at 04:55–05:50) increases fat oxidation by 20–30% compared to fed exercise. Combined with the 15.5-hour fast, your morning Angamardana sessions are systematically targeting visceral fat as fuel. This is a significant metabolic advantage — it is not "training on empty," it is precision metabolic training.</div>
+
+  <div class="card s2" style="margin-bottom:18px;">
+    <div class="ch">7-Day Weekly Structure</div>
+    <table>
+      <tr><th>Day</th><th>Morning Sadhana</th><th>Type</th><th>Daytime Movement</th><th>Evening</th></tr>
+      <tr><td>Monday</td><td>Shambhavi + Angamardana full (55 min)</td><td>Strength</td><td>3× exercise snacks + post-meal walks</td><td>15 min family walk post-dinner</td></tr>
+      <tr><td>Tuesday</td><td>Shambhavi + Angamardana abbreviated (30 min)</td><td>Active recovery</td><td>3× exercise snacks + post-meal walks</td><td>Light family activity</td></tr>
+      <tr><td>Wednesday</td><td>Shambhavi + Angamardana full (55 min)</td><td>Strength</td><td>3× exercise snacks + post-lunch walk 20 min</td><td>Badminton if available (30–45 min)</td></tr>
+      <tr><td>Thursday</td><td>Shambhavi + Yoga Namaskar (lighter)</td><td>Mobility</td><td>3× exercise snacks + post-meal walks</td><td>15 min family walk post-dinner</td></tr>
+      <tr><td>Friday</td><td>Shambhavi + Angamardana full (55 min)</td><td>Strength</td><td>3× exercise snacks + post-meal walks</td><td>15–20 min walk</td></tr>
+      <tr><td>Saturday</td><td>Shambhavi + Angamardana full (55 min)</td><td>Strength</td><td>Family outdoor — cycling, Haarlemmermeerse Bos walk</td><td>Relaxed family evening</td></tr>
+      <tr><td>Sunday</td><td>Shambhavi only (rest from Angamardana)</td><td>Full recovery</td><td>Slow family walk only</td><td>Meal prep / weekly review</td></tr>
+    </table>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="ch">Exercise Snack Rotation · 2–4 min each</div>
+      <table>
+        <tr><th>Movement</th><th>Reps/Time</th><th>Why Effective</th></tr>
+        <tr><td>Chair squats</td><td>15 slow</td><td>Quadriceps = largest muscle group → maximum glucose uptake from bloodstream</td></tr>
+        <tr><td>Seated calf raises</td><td>25–30</td><td>Soleus muscle operates continuously — reduces post-meal glucose by up to 52%</td></tr>
+        <tr><td>Wall sit</td><td>45 sec hold</td><td>Isometric contraction activates GLUT-4 transporters without joint stress</td></tr>
+        <tr><td>Push-ups</td><td>10–15</td><td>Upper body volume to complement Angamardana lower-body emphasis</td></tr>
+        <tr><td>Reverse lunges</td><td>10 each leg</td><td>Back-friendly, high metabolic cost, hip flexor release for desk workers</td></tr>
+        <tr><td>Standing hip circles</td><td>2 min slow</td><td>Abdominal and hip mobilisation, lymphatic drainage support around visceral area</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="ch">Walking Targets · Phased Build</div>
+      <table>
+        <tr><th>Phase</th><th>Steps/Day</th><th>Post-Meal Walks</th><th>Why This Pace</th></tr>
+        <tr><td>Month 1–2</td><td>7,000</td><td>2× (post M1 + post M2)</td><td>Build the habit without overwhelm. 7k is achievable on any day.</td></tr>
+        <tr><td>Month 3–4</td><td>8,500</td><td>3× (after all meals)</td><td>Third walk (post-dinner) added once first two are automatic</td></tr>
+        <tr><td>Month 5–6</td><td>9,500</td><td>3× at 15+ min each</td><td>Extend walk duration rather than frequency</td></tr>
+        <tr><td>Month 6+</td><td>10,000</td><td>3× + longer weekend</td><td>Maintenance zone — sustainable indefinitely</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="co warn"><strong>Avoid excessive cardio:</strong> Long runs or intense daily cardio (30+ min steady-state) elevates cortisol when done too frequently, and cortisol directly promotes abdominal fat storage. Angamardana + walking + exercise snacks is the evidence-based sweet spot for visceral fat reduction while preserving your 55.6 kg lean mass.</div>
+</div>
+
+<!-- PAGE 3: MEAL PLAN -->
+<div class="page" id="p3">
+  <h2 class="sh">Indian Meal Plan · IF + Gut Health Edition</h2>
+  <p class="sl">All meals occur within the 11:00 AM – 7:30 PM eating window. Dutch supermarket options integrated throughout. Plant points tracked per meal. Fermented component at every main meal.</p>
+
+  <div class="g2">
+    <div class="card">
+      <div class="ch">Daily Calorie Budget</div>
+      <table>
+        <tr><th>Meal</th><th>Time</th><th>Calories</th><th>Protein</th></tr>
+        <tr><td>Meal 1 (Break Fast)</td><td>11:00 AM</td><td>400–450 kcal</td><td>28–35g</td></tr>
+        <tr><td>Meal 2 (Lunch)</td><td>14:00</td><td>550–600 kcal</td><td>30–38g</td></tr>
+        <tr><td>Snack (optional)</td><td>17:00</td><td>100–150 kcal</td><td>5–8g</td></tr>
+        <tr><td>Meal 3 (Dinner)</td><td>19:00–19:30</td><td>450–500 kcal</td><td>25–30g</td></tr>
+        <tr><td><strong>Total</strong></td><td></td><td><strong>~1,750 kcal</strong></td><td><strong>~95–110g</strong></td></tr>
+      </table>
+      <p style="font-size:0.75rem;color:var(--muted);margin-top:10px;">TDEE at 73.4 kg moderate activity ≈ 2,050 kcal. 1,750 kcal = ~300 kcal deficit. Lean mass protection confirmed at &gt;1g protein per kg body weight.</p>
+    </div>
+    <div class="card">
+      <div class="ch">Albert Heijn · Weekly Shop List</div>
+      <div class="shop-item"><div class="shop-dutch">Magere Kwark (500g)</div><div class="shop-en">Dense curd protein — 18g/100g protein, probiotic cultures</div></div>
+      <div class="shop-item"><div class="shop-dutch">Karnemelk (1L)</div><div class="shop-en">Buttermilk for Mor — gut-friendly, low calorie</div></div>
+      <div class="shop-item"><div class="shop-dutch">Zilvervliesrijst</div><div class="shop-en">Brown rice — fibre + resistant starch when cooked &amp; cooled</div></div>
+      <div class="shop-item"><div class="shop-dutch">Rode Linzen</div><div class="shop-en">Red lentils (masoor equivalent) — widely available</div></div>
+      <div class="shop-item"><div class="shop-dutch">Ongezouten Noten</div><div class="shop-en">Unsalted mixed nuts — afternoon snack anchor</div></div>
+      <div class="shop-item"><div class="shop-dutch">Lijnzaad (ground)</div><div class="shop-en">Ground flaxseed — omega-3 + gut-fermentable fibre</div></div>
+      <div class="shop-item"><div class="shop-dutch">Snoepkomkommers</div><div class="shop-en">Snack cucumbers — zero prep, plant point, keeps desk snacking clean</div></div>
+      <div class="shop-item"><div class="shop-dutch">Volkoren Brood / Rotis</div><div class="shop-en">Whole-wheat bread/roti — for Durga / kids; you favour bajra/jowar</div></div>
+      <div class="shop-item"><div class="shop-dutch">Kipfilet (frozen)</div><div class="shop-en">Lean chicken breast — batch cook for the week</div></div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="mday">
+    <div class="mday-title">Monday · Wednesday · Friday <span class="mday-window">Eating window: 11:00 AM – 7:30 PM</span></div>
+    <div class="mr">
+      <div class="mt">11:00 · Break Fast</div>
+      <div>
+        <strong>Oats Dosa / Ragi Dosa</strong> — 2 pieces with onion-tomato chutney + 2 hard-boiled eggs. OR: 250g Magere Kwark + blueberries + 1 tbsp lijnzaad + 10 walnuts. Karnemelk (200ml) or black coffee on side.
+        <div class="pp-tally"><div class="pp-dot"></div><div class="pp-dot"></div><div class="pp-dot"></div><div class="pp-dot"></div><span style="font-size:0.68rem;color:var(--purple);margin-left:4px;">4 plant points</span></div>
+      </div>
+      <div class="mk">~430 kcal / 32g P</div>
+    </div>
+    <div class="mr">
+      <div class="mt">14:00 · Lunch</div>
+      <div>
+        <strong>Dal + Zilvervliesrijst + Poriyal</strong> — 80g masoor dal, 60g brown rice, large cabbage/green bean poriyal with mustard seeds and curry leaves, small bowl dahi (or Karnemelk Mor with jeera). ½ plate poriyal, ¼ dal, ¼ rice.
+        <div class="pp-tally"><div class="pp-dot"></div><div class="pp-dot"></div><div class="pp-dot"></div><div class="pp-dot"></div><div class="pp-dot"></div><span style="font-size:0.68rem;color:var(--purple);margin-left:4px;">5 plant points</span></div>
+      </div>
+      <div class="mk">~560 kcal / 32g P</div>
+    </div>
+    <div class="mr">
+      <div class="mt">17:00 · Snack</div>
+      <div>1 unpeeled apple + 15g Ongezouten Noten + Snoepkomkommers (snack cucumbers)
+        <div class="pp-tally"><div class="pp-dot"></div><div class="pp-dot"></div><span style="font-size:0.68rem;color:var(--purple);margin-left:4px;">2 plant points</span></div>
+      </div>
+      <div class="mk">~140 kcal</div>
+    </div>
+    <div class="mr">
+      <div class="mt">19:00 · Dinner</div>
+      <div>
+        <strong>2 Volkoren Rotis + Paneer Subji</strong> — 80g paneer in light tomato-spinach gravy, 2 whole-wheat rotis, cucumber-onion salad. Or: large mixed salad bowl with 120g oven-baked salmon, lemon dressing, roasted vegetables. Kitchen closes 7:30 PM.
+        <div class="pp-tally"><div class="pp-dot"></div><div class="pp-dot"></div><div class="pp-dot"></div><div class="pp-dot"></div><span style="font-size:0.68rem;color:var(--purple);margin-left:4px;">4 plant points</span></div>
+      </div>
+      <div class="mk">~480 kcal / 28g P</div>
+    </div>
+  </div>
+
+  <div class="mday">
+    <div class="mday-title">Tuesday · Thursday <span class="mday-window">Variety days · Rainbow focus</span></div>
+    <div class="mr">
+      <div class="mt">11:00 · Break Fast</div>
+      <div>
+        <strong>Moong Dal Chilla (2)</strong> — 60g split moong batter with onion, green chilli, coriander. Side: 1 bowl Magere Kwark with fresh fruit + flaxseed. Masala tea (minimal milk, no sugar) allowed post-meal.
+        <div class="pp-tally"><div class="pp-dot"></div><div class="pp-dot"></div><div class="pp-dot"></div><div class="pp-dot"></div><span style="font-size:0.68rem;color:var(--purple);margin-left:4px;">4 plant points</span></div>
+      </div>
+      <div class="mk">~400 kcal / 30g P</div>
+    </div>
+    <div class="mr">
+      <div class="mt">14:00 · Lunch</div>
+      <div>
+        <strong>Rajma / Chana Curry</strong> — 100g cooked rajma in tomato-onion-ginger gravy, 1 bajra roti, large salad (purple cabbage, carrot, tomato, coriander), small bowl dahi or Karnemelk Mor.
+        <div class="pp-tally"><div class="pp-dot"></div><div class="pp-dot"></div><div class="pp-dot"></div><div class="pp-dot"></div><div class="pp-dot"></div><span style="font-size:0.68rem;color:var(--purple);margin-left:4px;">5 plant points</span></div>
+      </div>
+      <div class="mk">~570 kcal / 30g P</div>
+    </div>
+    <div class="mr">
+      <div class="mt">17:00 · Snack</div>
+      <div>1 pear (unpeeled) + 15g almonds + Snoeptomaatjes (cherry tomatoes)
+        <div class="pp-tally"><div class="pp-dot"></div><div class="pp-dot"></div><div class="pp-dot"></div><span style="font-size:0.68rem;color:var(--purple);margin-left:4px;">3 plant points</span></div>
+      </div>
+      <div class="mk">~130 kcal</div>
+    </div>
+    <div class="mr">
+      <div class="mt">19:00 · Dinner</div>
+      <div>
+        <strong>Vegetable Khichdi (light)</strong> — 40g moong dal + 30g brown rice cooked with broccoli, carrot, spinach, turmeric, jeera. Large green salad with lemon. OR: Egg curry (2 eggs) + 1 jowar roti + stir-fry greens.
+        <div class="pp-tally"><div class="pp-dot"></div><div class="pp-dot"></div><div class="pp-dot"></div><div class="pp-dot"></div><div class="pp-dot"></div><span style="font-size:0.68rem;color:var(--purple);margin-left:4px;">5 plant points</span></div>
+      </div>
+      <div class="mk">~460 kcal / 26g P</div>
+    </div>
+  </div>
+
+  <div class="mday">
+    <div class="mday-title">Weekend · Family Meals <span class="mday-window">Enjoy — portion-aware, not restriction days</span></div>
+    <div class="mr">
+      <div class="mt">11:00 · Break Fast</div>
+      <div><strong>Family masala omelette (3 eggs)</strong> — tomato, onion, coriander, green chilli. 1 slice Volkoren brood. Everyone eats the same — no separate "diet food" on weekends.</div>
+      <div class="mk">~420 kcal / 28g P</div>
+    </div>
+    <div class="mr">
+      <div class="mt">14:00 · Lunch</div>
+      <div><strong>Full South Indian family meal</strong> — dal, 1–2 sabzis, 1–2 rotis (bajra preferred), 1 small katori Zilvervliesrijst, dahi, pickle (homemade). Enjoy this fully. Weekends are not restriction days — they are portion-aware days. This is the most important meal for family connection.</div>
+      <div class="mk">~620 kcal</div>
+    </div>
+    <div class="mr">
+      <div class="mt">19:00 · Dinner</div>
+      <div><strong>Light closer</strong> — Sambar (moong/toor dal) with lots of vegetables, 2 idli OR 1 roti. Or: Rasam + rice (small) + papad. Finish by 7:30 PM. Sunday is meal-prep evening — batch cook dal and brown rice for the week.</div>
+      <div class="mk">~450 kcal</div>
+    </div>
+  </div>
+
+  <div class="co"><strong>Daily plant point total target:</strong> Mon–Fri meals above deliver 14–18 plant points per day — well above the 4–5 daily minimum. Weekly total easily reaches 25–30 on this plan, which is the threshold for a resilient, diverse gut microbiome.</div>
+</div>
+
+
+<!-- PAGE 4: 12-MONTH ROADMAP -->
+<div class="page" id="p4">
+  <h2 class="sh">12-Month Transformation Roadmap</h2>
+  <p class="sl">The first 3 months follow Dr. Pal's blueprint targets precisely. Months 4–12 are the maintenance and optimisation phase — building a lifestyle so embedded it requires no willpower.</p>
+
+  <div class="co"><strong>Starting point reconciliation:</strong> Your weight is now 73.4 kg — you have already lost approximately 1.6 kg from the initial 75 kg baseline. This is real progress. The 3-month targets in the blueprint (67–69 kg, 88–90 cm waist) represent a further 4.4–6.4 kg from today, achievable at 0.37–0.53 kg/week. Muscle-protective IF + Angamardana makes this realistic without lean mass loss.</div>
+
+  <div class="ms-flow">
+    <div class="ms-item current">
+      <div class="ms-phase">
+        <div class="ms-phase-label">Month 1</div>
+        <div class="ms-phase-name">RESET</div>
+        <div class="ms-phase-num">01</div>
+      </div>
+      <div class="ms-content">
+        <h3>Foundation & System Building</h3>
+        <div class="ms-targets">
+          <span class="ms-tag">⚖ 71.5–72 kg</span>
+          <span class="ms-tag w">📏 97–98 cm waist</span>
+          <span class="ms-tag body">BF% 23–24%</span>
+        </div>
+        <p class="ms-focus">Primary focus: Lock in the eating window (11 AM–7:30 PM). Achieve hard kitchen closure every night. Transition from white grains to Zilvervliesrijst, oats, and ragi/bajra. Establish post-meal walking habit after lunch. Angamardana 3× minimum. Introduce Magere Kwark and Karnemelk into daily routine. Plant points target: 4/day minimum.</p>
+      </div>
+    </div>
+    <div class="ms-item">
+      <div class="ms-phase">
+        <div class="ms-phase-label">Month 2</div>
+        <div class="ms-phase-name">BURN</div>
+        <div class="ms-phase-num">02</div>
+      </div>
+      <div class="ms-content">
+        <h3>Metabolic Acceleration</h3>
+        <div class="ms-targets">
+          <span class="ms-tag">⚖ 69.5–70.5 kg</span>
+          <span class="ms-tag w">📏 93–95 cm waist</span>
+          <span class="ms-tag body">BF% 21–23%</span>
+        </div>
+        <p class="ms-focus">Solidify 30-min daily walking minimum. Protein sources robust (Kwark, lentils, eggs, kipfilet, fish) to protect the 55.6 kg lean mass baseline. Add post-dinner walk consistently. Introduce Rainbow diet tracking — aim for all 5 colours within the eating window. Exercise snacks 3× minimum per workday. Step goal: 8,000/day.</p>
+      </div>
+    </div>
+    <div class="ms-item">
+      <div class="ms-phase">
+        <div class="ms-phase-label">Month 3</div>
+        <div class="ms-phase-name">TARGET</div>
+        <div class="ms-phase-num">03</div>
+      </div>
+      <div class="ms-content">
+        <h3>Consolidation & Target Achievement</h3>
+        <div class="ms-targets">
+          <span class="ms-tag">⚖ 67–69 kg</span>
+          <span class="ms-tag w">📏 88–90 cm waist</span>
+          <span class="ms-tag body">BF% 18–20%</span>
+        </div>
+        <p class="ms-focus">This is where the PDF blueprint's 3-month goal sits. At this point, all behaviours should be automated — the 11 AM eating window should feel effortless, Sadhana is non-negotiable, walking is instinctive. Final body fat targets (18–20%) achieved through heightened cellular gut health and optimised digestive resilience.</p>
+      </div>
+    </div>
+    <div class="ms-item">
+      <div class="ms-phase">
+        <div class="ms-phase-label">Months 4–6</div>
+        <div class="ms-phase-name">MAINTAIN</div>
+        <div class="ms-phase-num">04</div>
+      </div>
+      <div class="ms-content">
+        <h3>New Baseline Established</h3>
+        <div class="ms-targets">
+          <span class="ms-tag">⚖ 67–69 kg (hold)</span>
+          <span class="ms-tag w">📏 86–90 cm waist</span>
+          <span class="ms-tag body">Lean mass growing</span>
+        </div>
+        <p class="ms-focus">Transition from weight loss to body recomposition. Angamardana frequency increases — aim for 4–5×/week. Lean mass should measurably increase even as weight holds stable. Resting heart rate will have dropped 4–6 bpm from baseline. Energy levels consistent all day. IF feels like breathing — no longer an effort.</p>
+      </div>
+    </div>
+    <div class="ms-item">
+      <div class="ms-phase">
+        <div class="ms-phase-label">Months 7–12</div>
+        <div class="ms-phase-name">OPTIMISE</div>
+        <div class="ms-phase-num">05</div>
+      </div>
+      <div class="ms-content">
+        <h3>Long-Term Optimisation & Longevity</h3>
+        <div class="ms-targets">
+          <span class="ms-tag">⚖ 67–69 kg sustained</span>
+          <span class="ms-tag w">📏 85–88 cm waist</span>
+          <span class="ms-tag body">BF 16–19%</span>
+        </div>
+        <p class="ms-focus">The 10–20 year maintenance phase begins. Annual blood panel will show HbA1c, triglycerides, and liver enzymes in optimal range. Angamardana and Shambhavi are not health tools — they are your identity. Gut microbiome diversity at 25–30 plant points/week is the autopilot. No calorie counting needed at this stage — intuitive eating guided by a trained microbiome.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="co warn"><strong>Plateau protocol (if Month 2–3 targets are missed):</strong> Apply in this sequence: (1) Check protein — is it hitting 95–110g/day consistently? (2) Check kitchen close — is 7:30 PM holding 6 of 7 days? (3) Add 5 min to the post-lunch walk. (4) Check sleep — one week of under-6-hour nights can stall fat loss for 10 days. Do not reduce calories further. Do not eliminate any food group.</div>
+</div>
+
+<!-- PAGE 5: BODY METRICS -->
+<div class="page" id="p5">
+  <h2 class="sh">Body Composition & Tracking Metrics</h2>
+  <p class="sl">You now have a complete biometric baseline. Your lean mass (55.6 kg) is the number to protect above all others. Your body fat % (24.3%) is the number to drive down to 18–20%. Scale weight is the least important of the three.</p>
+
+  <div class="card s2" style="margin-bottom:20px;">
+    <div class="ch">Current Body Composition Baseline</div>
+    <div class="bc-row">
+      <div class="bc-label">Total Weight</div>
+      <div class="bc-bar-wrap"><div class="bc-bar" style="width:68%;background:var(--saffron);"></div></div>
+      <div class="bc-vals">73.4 kg → 67–69 kg <span>(target)</span></div>
+    </div>
+    <div class="bc-row">
+      <div class="bc-label">Body Fat %</div>
+      <div class="bc-bar-wrap"><div class="bc-bar" style="width:72%;background:var(--terra);"></div></div>
+      <div class="bc-vals">24.3% → 18–20% <span>(target)</span></div>
+    </div>
+    <div class="bc-row">
+      <div class="bc-label">Lean Body Mass</div>
+      <div class="bc-bar-wrap"><div class="bc-bar" style="width:85%;background:var(--sage);"></div></div>
+      <div class="bc-vals">55.6 kg → ≥55.6 kg <span>(protect)</span></div>
+    </div>
+    <div class="bc-row">
+      <div class="bc-label">Waist Circumference</div>
+      <div class="bc-bar-wrap"><div class="bc-bar" style="width:78%;background:var(--terra);"></div></div>
+      <div class="bc-vals">100 cm → 88–90 cm <span>(target)</span></div>
+    </div>
+    <div class="bc-row">
+      <div class="bc-label">BMI</div>
+      <div class="bc-bar-wrap"><div class="bc-bar" style="width:65%;background:var(--saffron);"></div></div>
+      <div class="bc-vals">27.6 → ~25.2 <span>(healthy range)</span></div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="ch">Metric Priority Hierarchy</div>
+      <table>
+        <tr><th>#</th><th>Metric</th><th>Frequency</th><th>Why This Rank</th></tr>
+        <tr><td>1</td><td>Waist circumference (tape)</td><td>Every 2 weeks</td><td>Direct visceral fat proxy — your north star</td></tr>
+        <tr><td>2</td><td>Visceral Fat Index (smart scale)</td><td>Weekly 4-wk avg</td><td>Real-time visceral signal, reacts before tape</td></tr>
+        <tr><td>3</td><td>Body Fat % (smart scale)</td><td>Weekly avg</td><td>NEW metric — tells you if fat vs. muscle is changing</td></tr>
+        <tr><td>4</td><td>Lean Body Mass (smart scale)</td><td>Weekly avg</td><td>Muscle protection alarm — must not fall below 55.6 kg</td></tr>
+        <tr><td>5</td><td>Resting Heart Rate (Watch)</td><td>Monthly trend</td><td>Cardiovascular + metabolic improvement proxy</td></tr>
+        <tr><td>6</td><td>Weight 7-day average</td><td>Weekly check only</td><td>React only to trends, never daily readings</td></tr>
+        <tr><td>7</td><td>Sleep (Watch)</td><td>Daily, weekly trend</td><td>Single biggest cortisol and gut health lever</td></tr>
+        <tr><td>8</td><td>Plant points (weekly tally)</td><td>Sunday review</td><td>NEW — gut microbiome diversity tracker</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="ch">Annual Blood Panel · Netherlands</div>
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">Request via your huisarts (GP) annually. In NL, most of these are covered or low-cost. Ask specifically for fasting insulin — most GPs don't include it automatically but it's the earliest insulin resistance flag.</p>
+      <table>
+        <tr><th>Test</th><th>Target Range</th></tr>
+        <tr><td>HbA1c</td><td>&lt;5.7% (prediabetes starts at 5.7)</td></tr>
+        <tr><td>Fasting glucose</td><td>&lt;5.6 mmol/L</td></tr>
+        <tr><td>Fasting insulin</td><td>&lt;10 mIU/L (often not ordered — request it)</td></tr>
+        <tr><td>Triglycerides</td><td>&lt;1.7 mmol/L</td></tr>
+        <tr><td>HDL cholesterol</td><td>&gt;1.0 mmol/L (should rise as VF falls)</td></tr>
+        <tr><td>ALT (liver)</td><td>&lt;40 U/L</td></tr>
+        <tr><td>Vitamin D (25-OH)</td><td>75–125 nmol/L (NL winters = often deficient)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="co fast"><strong>The lean mass imperative:</strong> Your 55.6 kg lean mass is the engine of your metabolism. Every kg of muscle burns approximately 13 kcal/day at rest. If you lost 2 kg of muscle (55.6 → 53.6), you would reduce your daily metabolic rate by ~26 kcal — small but cumulative. Fasted Angamardana + 95–110g daily protein is the combination that prevents this. Never fall below 55.6 kg lean mass as shown on your smart scale.</div>
+</div>
+
+
+<!-- PAGE 6: HABIT SCORECARD -->
+<div class="page" id="p6">
+  <h2 class="sh">Daily Habit Scorecard</h2>
+  <p class="sl">Incorporating Dr. Pal's "4 out of 6" flexibility framework. Core habits (marked in orange) are non-negotiable. Supporting habits add momentum. Aim for 80%+ — perfection breeds fragility, consistency breeds results.</p>
+
+  <div class="co"><strong>The "4 of 6" rule:</strong> Dr. Pal's research shows that aiming for 100% compliance causes mental burnout and the "all-or-nothing" trap. Instead, he identifies 6 core daily habits and asks you to hit any 4–5 of them daily. The structural flexibility satisfies the brain's reward circuitry and leads to long-term adherence. Applied here: the 6 core habits are marked with an orange left border.</div>
+
+  <div style="margin-bottom:16px;">
+    <div style="font-size:0.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--saffron);font-weight:600;margin-bottom:8px;">The 6 Core Habits (hit any 4–5 daily)</div>
+    <div class="hsc" id="corecard">
+      <div class="hsi core" onclick="toggleH(this,'core')">
+        <div class="hck">✓</div>
+        <div class="hsb"><div class="core-label">Core Habit 1</div><h4>One fruit per meal</h4><p>Counts as plant point. Include skin wherever edible (apple, pear).</p></div>
+      </div>
+      <div class="hsi core" onclick="toggleH(this,'core')">
+        <div class="hck">✓</div>
+        <div class="hsb"><div class="core-label">Core Habit 2</div><h4>One vegetable per meal</h4><p>Any vegetable, any preparation. Adds Rainbow diversity.</p></div>
+      </div>
+      <div class="hsi core" onclick="toggleH(this,'core')">
+        <div class="hck">✓</div>
+        <div class="hsb"><div class="core-label">Core Habit 3</div><h4>Zero ultra-processed food</h4><p>No biscuits, packaged snacks, sweetened drinks, white bread.</p></div>
+      </div>
+      <div class="hsi core" onclick="toggleH(this,'core')">
+        <div class="hck">✓</div>
+        <div class="hsb"><div class="core-label">Core Habit 4</div><h4>7 hours of sleep achieved</h4><p>Apple Watch confirms ≥7 hrs. The gut repairs and fat metabolises overnight.</p></div>
+      </div>
+      <div class="hsi core" onclick="toggleH(this,'core')">
+        <div class="hck">✓</div>
+        <div class="hsb"><div class="core-label">Core Habit 5</div><h4>Kitchen closed by 7:30 PM</h4><p>Eating window ends. Fast begins. Non-negotiable for IF integrity.</p></div>
+      </div>
+      <div class="hsi core" onclick="toggleH(this,'core')">
+        <div class="hck">✓</div>
+        <div class="hsb"><div class="core-label">Core Habit 6</div><h4>30+ min movement total</h4><p>Angamardana + post-meal walks combined easily exceeds this.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="four-of-six" id="fos">
+    <div style="font-size:0.72rem;color:var(--muted);width:100%;margin-bottom:4px;">Core habits completed today:</div>
+  </div>
+
+  <div class="div"></div>
+
+  <div style="font-size:0.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:8px;">Supporting Habits · Build Momentum</div>
+  <div class="hsc" id="supcard">
+    <div class="hsi" onclick="toggleH(this,'sup')">
+      <div class="hck">✓</div>
+      <div class="hsb"><h4>Shambhavi Mahamudra completed</h4><p>Full practice before 05:00</p></div>
+    </div>
+    <div class="hsi" onclick="toggleH(this,'sup')">
+      <div class="hck">✓</div>
+      <div class="hsb"><h4>Angamardana / Yoga practice</h4><p>Full or abbreviated session, fasted</p></div>
+    </div>
+    <div class="hsi" onclick="toggleH(this,'sup')">
+      <div class="hck">✓</div>
+      <div class="hsb"><h4>Smart scale weigh-in</h4><p>Post-practice, pre-eating, handles held 30 sec</p></div>
+    </div>
+    <div class="hsi" onclick="toggleH(this,'sup')">
+      <div class="hck">✓</div>
+      <div class="hsb"><h4>Fasting window maintained</h4><p>No food/milk/sweet before 11:00 AM</p></div>
+    </div>
+    <div class="hsi" onclick="toggleH(this,'sup')">
+      <div class="hck">✓</div>
+      <div class="hsb"><h4>Post-Meal 1 walk (15 min)</h4><p>Within 20 min of breaking the fast at 11 AM</p></div>
+    </div>
+    <div class="hsi" onclick="toggleH(this,'sup')">
+      <div class="hck">✓</div>
+      <div class="hsb"><h4>Post-lunch walk (15 min)</h4><p>Most impactful insulin management habit</p></div>
+    </div>
+    <div class="hsi" onclick="toggleH(this,'sup')">
+      <div class="hck">✓</div>
+      <div class="hsb"><h4>Protein at every meal (25g+)</h4><p>Lean mass protection. Kwark, eggs, dal, paneer, fish.</p></div>
+    </div>
+    <div class="hsi" onclick="toggleH(this,'sup')">
+      <div class="hck">✓</div>
+      <div class="hsb"><h4>3+ exercise snacks at desk</h4><p>Chair squats, calf raises, wall sit during work hours</p></div>
+    </div>
+    <div class="hsi" onclick="toggleH(this,'sup')">
+      <div class="hck">✓</div>
+      <div class="hsb"><h4>Daily plant points: 4+</h4><p>Tracked above in gut health tab. 25–30 per week target.</p></div>
+    </div>
+    <div class="hsi" onclick="toggleH(this,'sup')">
+      <div class="hck">✓</div>
+      <div class="hsb"><h4>Fermented food included</h4><p>Dahi, Karnemelk Mor, Magere Kwark, or homemade pickle</p></div>
+    </div>
+    <div class="hsi" onclick="toggleH(this,'sup')">
+      <div class="hck">✓</div>
+      <div class="hsb"><h4>Step goal hit</h4><p>Phase-appropriate target (7k → 10k)</p></div>
+    </div>
+    <div class="hsi" onclick="toggleH(this,'sup')">
+      <div class="hck">✓</div>
+      <div class="hsb"><h4>Wind-down by 21:00</h4><p>Night Shift on. Lights dimmed. Screens off or minimal.</p></div>
+    </div>
+  </div>
+
+  <div class="score-box" id="scorebox">
+    <div class="score-label">Today's Total Score</div>
+    <div class="score-val" id="scoreVal">0 / 18</div>
+    <div class="score-msg" id="scoreMsg">Start checking habits above — both core and supporting.</div>
+    <div class="score-bar-wrap"><div class="score-bar" id="scoreBar"></div></div>
+  </div>
+</div>
+
+<!-- PAGE 7: WARNINGS & REVIEW -->
+<div class="page" id="p7">
+  <h2 class="sh">Early Warnings & Weekly Review</h2>
+  <p class="sl">Your drift detection system. These signals tell you when to course-correct before a week of drift becomes a month of drift. The slip-up rewiring technique from Dr. Pal's protocol is your reset button.</p>
+
+  <div class="slip-box">
+    <h3>The Slip-Up Rewiring Technique</h3>
+    <p style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;">When you eat something outside the plan — biscuits at work, a late evening snack, a heavy takeaway — do not spiral into guilt. Guilt entrenches the craving loop. Instead, immediately pair the slip-up with a simple healthy act. This rewires the brain's neural pathway away from the craving.</p>
+    <div class="slip-steps">
+      <div class="slip-step"><div class="slip-num">1</div><div>Notice the slip without judgment. Say internally: "That happened. It's done."</div></div>
+      <div class="slip-step"><div class="slip-num">2</div><div>Immediately pair it with one small healthy action: eat a spoonful of dahi, drink a glass of water, take a 10-minute walk, or eat a handful of cucumber.</div></div>
+      <div class="slip-step"><div class="slip-num">3</div><div>Return to the next scheduled meal/habit normally. Do not skip the next meal to "compensate." Skipping meals disrupts IF timing and elevates cortisol.</div></div>
+      <div class="slip-step"><div class="slip-num">4</div><div>Record it neutrally in your weekly review as a data point, not a failure. Ask: "What trigger preceded this?" Address the trigger, not the behaviour.</div></div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="card s2" style="margin-bottom:20px;">
+    <div class="ch terra">Red Flags · Act Within 48 Hours</div>
+    <div class="wi"><div class="wd red"></div><div class="wb"><h4>Sadhana missed 3+ consecutive days</h4><p><strong style="color:var(--ink)">Fix:</strong> Do Shambhavi only tomorrow — skip Angamardana. 21 minutes, not 75. Re-anchor the practice at minimum viable dose. Do not attempt to "catch up" with double sessions.</p></div></div>
+    <div class="wi"><div class="wd red"></div><div class="wb"><h4>Sleep below 6 hours for 3+ nights</h4><p><strong style="color:var(--ink)">Fix:</strong> Move bedtime 30 minutes earlier tonight. Check: is the 7:30 PM kitchen close creating a late-evening food thought loop? One extra walk after dinner can help the body settle earlier.</p></div></div>
+    <div class="wi"><div class="wd red"></div><div class="wb"><h4>Kitchen not closing by 7:30 PM for 3+ days</h4><p><strong style="color:var(--ink)">Fix:</strong> This is the single most important IF habit. Set a phone alarm at 7:15 PM as a "kitchen close in 15 min" reminder. Late eating compresses the fasting window and directly undermines visceral fat metabolism during overnight hours.</p></div></div>
+    <div class="wi"><div class="wd red"></div><div class="wb"><h4>Waist circumference increases 2+ cm over 4 weeks</h4><p><strong style="color:var(--ink)">Fix:</strong> Audit in order: (1) Is the 7:30 PM kitchen close consistent? (2) Is sleep below 7 hours? (3) Has stress increased at work? All three drive cortisol, which specifically targets abdominal fat receptors.</p></div></div>
+    <div class="wi"><div class="wd red"></div><div class="wb"><h4>Lean Body Mass drops below 55.6 kg on smart scale</h4><p><strong style="color:var(--ink)">Fix:</strong> Increase protein to 120g/day immediately. Add 1 boiled egg at Meal 1, increase Magere Kwark to 300g/day, add a handful of roasted chana at the 17:00 snack. This is the only red flag that overrides any calorie deficit consideration.</p></div></div>
+  </div>
+
+  <div class="card s2" style="margin-bottom:28px;">
+    <div class="ch amber">Amber Signals · Adjust This Week</div>
+    <div class="wi"><div class="wd amber"></div><div class="wb"><h4>Eating before 11 AM consistently (IF window slipping)</h4><p><strong style="color:var(--ink)">Fix:</strong> Use the Slip-Up Rewiring Technique. Do not punish. On the next morning, commit to just one habit: no food until 10:30 AM. Then extend to 11:00 AM the following day. Progress over perfection.</p></div></div>
+    <div class="wi"><div class="wd amber"></div><div class="wb"><h4>Strong sugar/biscuit cravings every afternoon</h4><p><strong style="color:var(--ink)">Fix:</strong> Meal 1 at 11 AM is almost certainly too low in protein. Add 2 boiled eggs or 50g extra Magere Kwark. Afternoon sugar cravings are a breakfast protein problem, not a willpower problem. The research is clear on this.</p></div></div>
+    <div class="wi"><div class="wd amber"></div><div class="wb"><h4>Weight plateau for 3+ weeks (7-day avg not moving)</h4><p><strong style="color:var(--ink)">Fix:</strong> Before cutting calories: (1) add 5 min to post-lunch walk. (2) Check if fermented foods dropped out — loss of gut diversity stalls fat metabolism. (3) Check sleep trend. Usually one of these three is the cause.</p></div></div>
+    <div class="wi"><div class="wd amber"></div><div class="wb"><h4>Plant points falling below 3/day for 5+ days</h4><p><strong style="color:var(--ink)">Fix:</strong> Add Snoepkomkommers to your desk. These snack cucumbers from AH require zero prep, count as 1 plant point, and can be eaten during the eating window as often as needed. They are the no-friction plant point.</p></div></div>
+    <div class="wi"><div class="wd amber"></div><div class="wb"><h4>Post-lunch energy crash consistently</h4><p><strong style="color:var(--ink)">Fix:</strong> Lunch carb portion is too large. Reduce Zilvervliesrijst or roti by 25% and replace that volume with an extra ladle of dal or sabzi. The energy crash is a near-perfect proxy for an oversized insulin response.</p></div></div>
+  </div>
+
+  <div class="div"></div>
+
+  <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;margin-bottom:8px;">Sunday Weekly Review · 10 Minutes</h3>
+  <p style="font-size:0.88rem;color:var(--muted);margin-bottom:20px;">Every Sunday: log the numbers, read the pattern, choose one micro-adjustment for the coming week. One change only — always.</p>
+
+  <div class="rv-grid">
+    <div class="rv-card"><div class="rv-metric">Weight · 7-day avg</div><div class="rv-value">— kg</div><div class="rv-target">Target: trending to 67–69 kg</div><div class="rv-bar"><div class="rv-bar-fill" style="width:42%;"></div></div></div>
+    <div class="rv-card"><div class="rv-metric">Waist Circumference</div><div class="rv-value">— cm</div><div class="rv-target">Target: &lt;90 cm</div><div class="rv-bar"><div class="rv-bar-fill" style="width:30%;"></div></div></div>
+    <div class="rv-card"><div class="rv-metric">Body Fat %</div><div class="rv-value">—%</div><div class="rv-target">Target: 18–20%</div><div class="rv-bar"><div class="rv-bar-fill" style="width:35%;background:var(--terra);"></div></div></div>
+    <div class="rv-card"><div class="rv-metric">Sleep · avg per night</div><div class="rv-value">— hrs</div><div class="rv-target">Target: 7.0+ hours</div><div class="rv-bar"><div class="rv-bar-fill" style="width:55%;"></div></div></div>
+    <div class="rv-card"><div class="rv-metric">Sadhana Days</div><div class="rv-value">— / 7</div><div class="rv-target">Target: 6/7 days</div><div class="rv-bar"><div class="rv-bar-fill" style="width:50%;"></div></div></div>
+    <div class="rv-card"><div class="rv-metric">Weekly Plant Points</div><div class="rv-value">—</div><div class="rv-target">Target: 25–30 unique plants</div><div class="rv-bar"><div class="rv-bar-fill" style="width:40%;background:var(--purple);"></div></div></div>
+    <div class="rv-card"><div class="rv-metric">Habit Score (avg)</div><div class="rv-value">— %</div><div class="rv-target">Target: 80%+ (4/6 core daily)</div><div class="rv-bar"><div class="rv-bar-fill" style="width:38%;"></div></div></div>
+    <div class="rv-card"><div class="rv-metric">Kitchen Close (days)</div><div class="rv-value">— / 7</div><div class="rv-target">Target: 6 of 7 days by 7:30 PM</div><div class="rv-bar"><div class="rv-bar-fill" style="width:45%;background:var(--indigo);"></div></div></div>
+    <div class="rv-card"><div class="rv-metric">Steps · daily avg</div><div class="rv-value">—</div><div class="rv-target">Phase target: 7k → 10k</div><div class="rv-bar"><div class="rv-bar-fill" style="width:48%;"></div></div></div>
+  </div>
+
+  <div class="co" style="margin-top:24px;"><strong>The only Sunday question that matters:</strong> Not "Did I succeed?" but "What was the single smallest change that made the biggest difference this week — and how do I do 10% more of that?" Compound improvements of 1% per week become 68% better over a year. That is the mathematics of sustainable transformation.</div>
+</div>
+
+<script>
+function go(idx){
+  document.querySelectorAll('.nt').forEach((n,i)=>n.classList.toggle('active',i===idx));
+  document.querySelectorAll('.page').forEach((p,i)=>p.classList.toggle('active',i===idx));
+  window.scrollTo(0,0);
+}
+
+// Plant Points
+let ppCount=0;
+function togglePP(el){
+  el.classList.toggle('done');
+  ppCount=document.querySelectorAll('#ppgrid .pp-item.done').length;
+  document.getElementById('ppnum').textContent=ppCount;
+  const w=Math.min(ppCount*7,30);
+  document.getElementById('weeklypp').textContent=w+'/30';
+}
+
+// Habit scorecard
+function toggleH(el,type){
+  el.classList.toggle('checked');
+  updateScores();
+}
+
+function updateScores(){
+  const coreChecked=document.querySelectorAll('#corecard .hsi.checked').length;
+  const supChecked=document.querySelectorAll('#supcard .hsi.checked').length;
+  const total=coreChecked+supChecked;
+  const max=18;
+  const pct=Math.round((total/max)*100);
+
+  document.getElementById('scoreVal').textContent=total+' / '+max;
+  const bar=document.getElementById('scoreBar');
+  const msg=document.getElementById('scoreMsg');
+  bar.style.width=pct+'%';
+
+  if(pct>=80){bar.style.background='var(--sage)';msg.textContent='✦ Excellent — 80%+ consistency. Your systems are compounding.';}
+  else if(pct>=60){bar.style.background='var(--saffron)';msg.textContent='◆ Good momentum — one more habit makes it a strong day.';}
+  else if(pct>0){bar.style.background='var(--terra)';msg.textContent='◇ Keep building — every tick is a vote for the person you are becoming.';}
+  else{msg.textContent='Start checking habits above.';}
+
+  // Update 4-of-6 pips
+  const fos=document.getElementById('fos');
+  const pips=fos.querySelectorAll('.fos-pip');
+  pips.forEach(p=>p.remove());
+  for(let i=0;i<6;i++){
+    const pip=document.createElement('div');
+    pip.className='fos-pip'+(i<coreChecked?' lit':'');
+    pip.textContent=i<coreChecked?'✓':(i+1);
+    fos.appendChild(pip);
+  }
+  const fosMsg=fos.querySelector('.fos-msg')||document.createElement('div');
+  fosMsg.className='fos-msg';
+  fosMsg.style.cssText='font-size:.78rem;color:var(--muted);margin-top:6px;width:100%;';
+  if(coreChecked>=4){fosMsg.textContent='✓ 4-of-6 target met — this is a successful day by the protocol.';}
+  else{fosMsg.textContent=`Core habits: ${coreChecked}/6 — target 4 or more.`;}
+  if(!fos.querySelector('.fos-msg'))fos.appendChild(fosMsg);
+  else fos.querySelector('.fos-msg').textContent=fosMsg.textContent;
+}
+
+// Init
+updateScores();
+</script>
+</body></html>
